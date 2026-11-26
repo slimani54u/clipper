@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────
+#  CLIPPER — configuration
+#  Copie ce fichier en config.yaml et modifie-le.
+# ─────────────────────────────────────────────────────────────
+
+# Créateurs à surveiller. ⚠️ Uniquement ceux qui t'autorisent à clipper
+# (campagne Content Rewards / Whop, accord écrit…).
+creators:
+  - name: "NomDuCreateur"
+    url: "https://www.youtube.com/@handle"     # ou juste "@handle"
+    credit: "@sontiktok"                        # crédit affiché dans la légende
+    hashtags: ["#podcast", "#business"]
+
+transcription:
+  engine: whisper          # whisper (précis, ponctuation) | youtube (sous-titres auto, très rapide)
+  whisper_model: small     # tiny/base = rapide · small = bon compromis · medium/large-v3 = meilleur mais lent
+  language: null           # null = auto, sinon "fr", "en"…
+  device: auto             # cuda si tu as une carte NVIDIA
+
+selection:
+  min_clip_seconds: 55     # 55-75 s ≈ 1 min (Creator Rewards). Pour les campagnes, 20-45 s marche souvent mieux.
+  max_clip_seconds: 75
+  max_story_seconds: 210   # au-delà de max_clip_seconds, l'histoire est publiée en Partie 1/2/3
+  max_clips_per_video: 8
+  heatmap_weight: 0.45     # 0 = que l'IA · 1 = que la courbe « moments les plus revus »
+  llm:
+    enabled: true
+    model: claude-sonnet-5-5
+    language_out: fr
+
+render:
+  mode: auto               # auto · crop (plein écran, suit le visage) · blur (vidéo entière + fond flou)
+  font: "Arial Black"
+  font_size: 84
+  highlight_color: "#FFE600"
+  words_per_caption: 3
+  subtitle_position: 0.70
+  uppercase: true
+  hook_seconds: 3.0        # accroche affichée au début
+  show_part_label: true    # « PARTIE 1/3 » en haut
+  end_card_seconds: 2.5    # « LA SUITE → PARTIE 2 » à la fin des parties non finales
+
+captions:
+  template: "{hook} {part_tag}\n\n🎥 {creator}\n{hashtags}"
+  default_hashtags: ["#fyp", "#pourtoi", "#clip"]
+
+watch:
+  check_every_minutes: 60
+  latest_n: 1
+  wait_for_heatmap_hours: 6   # laisse le temps à YouTube de calculer les moments les plus revus
+  max_video_age_days: 7
+
+schedule:
+  timezone: Europe/Paris
+  slots: ["12:30", "18:00", "21:15"]   # 3 posts/jour max — reste sous le radar anti-spam
+  jitter_minutes: 20                   # horaires légèrement aléatoires (pas « robotiques »)
+  min_gap_hours: 2.5
+  require_approval: true               # tu valides chaque clip avant publication (recommandé)
+
+publish:
+  mode: manual             # manual = clips + légendes dans output/ · tiktok = publication auto via l'API officielle
+  privacy_level: PUBLIC_TO_EVERYONE
+  is_aigc: false
+
+download:
+  max_height: 1080
+  min_video_minutes: 3
+  max_video_minutes: 180
+  cookies_from_browser: null   # "chrome" / "firefox" si YouTube bloque (« confirm you're not a bot »)
+  keep_source_videos: false

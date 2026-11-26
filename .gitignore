@@ -1,0 +1,19 @@
+# Secrets and personal settings: never commit them
+.env
+config.yaml
+tiktok_token.json
+
+# Local data and results
+data/
+output/
+testdata/
+*.db
+*.sqlite
+*.mp4
+*.webm
+*.wav
+
+# Python
+.venv/
+__pycache__/
+*.pyc
